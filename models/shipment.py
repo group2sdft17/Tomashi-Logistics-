@@ -12,8 +12,17 @@ class Shipment(db.Model):
         nullable=False
     )
 
-    origin_office_id = db.Column(db.Integer)
-    destination_office_id = db.Column(db.Integer)
+    origin_office_id = db.Column(
+        db.Integer,
+        db.ForeignKey("offices.id"),
+        nullable=False
+    )
+
+    destination_office_id = db.Column(
+        db.Integer,
+        db.ForeignKey("offices.id"),
+        nullable=False
+    )
 
     departure_date = db.Column(db.DateTime, nullable=False)
     shipment_status = db.Column(db.String(50), nullable=False)
